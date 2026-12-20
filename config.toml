@@ -1,0 +1,124 @@
+# Indirizzo definitivo del sito. Per provarlo in locale non serve cambiarlo:
+# "zola serve" usa automaticamente http://127.0.0.1:1111
+base_url = "https://www.scaligerafablab.it"
+title = "APS Scaligera FabLab"
+description = "Associazione no profit di Verona: divulgazione STEM, workshop, maker space e community."
+default_language = "it"
+minify_html = true
+ignored_static = [".gitignore", "*.src.css", "*.mjs"]
+
+[extra]
+# Voci del menu in alto (in ordine)
+navbar_items = [
+    { title = "Cosa facciamo", url = "/#cosa-facciamo" },
+    { title = "Gruppi", url = "/#gruppi" },
+    { title = "Calendario", url = "/#calendario" },
+    { title = "Workshop", url = "/#workshops" },
+    { title = "Dove siamo", url = "/#dove-siamo" },
+    { title = "Galleria", url = "/galleria/" },
+]
+# Bottone giallo a destra del menu
+navbar_cta = { title = "Sostienici", url = "/#iscrizione" }
+
+# --- Piè di pagina (footer) ---
+# Frase breve sotto il nome dell'associazione (si vede solo sul telefono)
+footer_descrizione = "Divulgazione STEM dal 2020"
+# Terzo link della riga in basso (porta alla sezione "Cosa facciamo")
+footer_link_stem = { title = "Divulgazione STEM", url = "/#cosa-facciamo" }
+footer_luogo = "Verona · Italia"
+footer_testo = "Una dimensione con uno spazio ed un tempo per trovarsi, incontrarsi, condividere e sperimentare. Divulgazione STEM dal 2020."
+footer_badge = "No profit · Open source · Community driven"
+codice_fiscale = "93303400236"
+
+# Immagine che appare quando si condivide il link del sito (WhatsApp, Facebook...)
+# Misura consigliata: 1200 x 630 pixel.
+immagine_anteprima = "assets/images/anteprima-condivisione.jpg"
+
+
+# Contatti e profili social del piè di pagina.
+# Sul telefono si vedono solo quelli con "principale = true" (e il testo "breve", se c'è);
+# gli altri restano raggiungibili dal link "footer_altri".
+contatti = [
+    { testo = "info@scaligerafablab.it", breve = "Email", url = "mailto:info@scaligerafablab.it", icona = "email", principale = true },
+    { testo = "www.scaligerafablab.it", breve = "Sito web", url = "https://www.scaligerafablab.it", icona = "web", principale = true },
+    { testo = "linktr.ee/scaligerafablab", url = "https://linktr.ee/scaligerafablab", icona = "link" },
+    { testo = "Verona, Italia", url = "", icona = "luogo" },
+]
+
+social = [
+    { testo = "@aps_scaligera_fablab", url = "https://www.instagram.com/aps_scaligera_fablab", principale = true },
+    { testo = "@coderdojo_vr", url = "https://www.instagram.com/coderdojo_vr/", principale = true },
+    { testo = "@gda.gamedevarena", url = "https://www.instagram.com/gda.gamedevarena/" },
+    { testo = "@fab.repair.cafe", url = "https://www.instagram.com/fab.repair.cafe" },
+]
+
+footer_links = [
+    { title = "Cosa facciamo", url = "/#cosa-facciamo" },
+    { title = "Gruppi di lavoro", url = "/#gruppi" },
+    { title = "Calendario eventi", url = "/#calendario" },
+    { title = "Archivio workshop", url = "/#workshops" },
+    { title = "Galleria fotografica", url = "/galleria/" },
+]
+
+# Link sotto i contatti, solo sul telefono
+footer_altri = { title = "Altri contatti e profili social", url = "https://linktr.ee/scaligerafablab" }
+
+# Piccolo gruppo di link "Partecipa" sotto "Esplora"
+footer_partecipa = [
+    { title = "Iscrizione / Donazione", url = "/#iscrizione" },
+    { title = "Dove siamo", url = "/#dove-siamo" },
+]
+
+# --- Avviso cookie ---
+# Compare alla prima visita. Il calendario Google si carica solo se il visitatore accetta.
+[extra.cookie]
+titolo = "Cookie e calendario"
+testo = "Questo sito usa solo cookie tecnici. Il calendario degli eventi è fornito da Google, che può usare cookie propri: lo carichiamo solo se sei d'accordo. Puoi cambiare idea quando vuoi dal link «Preferenze cookie» in fondo alla pagina."
+accetta = "Accetta"
+rifiuta = "Rifiuta"
+link_preferenze = "Preferenze cookie"
+# Riquadro al posto del calendario quando il visitatore ha rifiutato
+calendario_bloccato = "Il calendario è fornito da Google e si carica solo con il tuo consenso."
+calendario_bottone = "Mostra il calendario"
+
+# --- Piccole scritte del sito ---
+# Titoli di colonna, bottoni e scritte brevi che compaiono in più punti.
+# Le scritte che iniziano con "lettore_" non si vedono: le legge ad alta voce
+# il programma usato dalle persone non vedenti.
+[extra.etichette]
+footer_contatti = "Contatti"
+footer_contatti_social = "Contatti & Social"
+footer_social = "Social"
+footer_esplora = "Esplora"
+footer_partecipa = "Partecipa"
+footer_associazione = "Associazione no profit"
+torna_home = "Torna alla Home"
+gruppo_sito = "Sito"
+gruppo_instagram = "Instagram"
+hero_made_in = "Made in"
+hero_gruppi = "Gruppi attivi"
+hero_workshop = "Workshop"
+scrivi_a = "oppure scrivi a"
+documento_visualizza = "Visualizza"
+documento_scarica = "Scarica"
+filtro_categoria = "Filtra per categoria"
+filtro_tutti = "Tutti"
+evento = "evento"
+eventi = "eventi"
+anni_precedenti = "Mostra gli anni precedenti"
+ultimo_aggiornamento = "Ultimo aggiornamento:"
+salta_al_contenuto = "Salta al contenuto"
+lettore_menu = "Menu principale"
+lettore_apri_menu = "Apri il menu"
+lettore_chiudi_menu = "Chiudi il menu"
+lettore_filtri = "Filtra per categoria"
+lettore_foto = "Foto ingrandita"
+lettore_chiudi = "Chiudi"
+lettore_foto_prec = "Foto precedente"
+lettore_foto_succ = "Foto successiva"
+
+# --- Pagina "non trovata" (errore 404) ---
+[extra.pagina_404]
+titolo = "Pagina non *trovata*."
+testo = "La pagina che cerchi non esiste o è stata spostata."
+bottone = "Torna alla Home"

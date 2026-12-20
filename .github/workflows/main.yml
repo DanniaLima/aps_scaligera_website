@@ -1,0 +1,52 @@
+name: "APS Scaligera Build and Deploy"
+on:
+  pull_request:
+  push:
+jobs:
+  Build:
+    strategy:
+      matrix:
+        os: [ ubuntu-latest ]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Checkout Git repo
+        uses: actions/checkout@v7
+      - name: Setup Nix
+        uses: nixbuild/nix-quick-install-action@v35
+      - name: Restore and cache Nix store
+        uses: nix-community/cache-nix-action@v7
+        with:
+          primary-key: cache-${{ matrix.os }}-${{ hashFiles('**/*.nix') }}-${{ hashFiles('**/*.lock') }}
+          restore-prefixes-first-match: |
+            cache-${{ matrix.os }}-${{ hashFiles('**/*.nix') }}
+            cache-${{ matrix.os }}
+      - name: Build the Site
+        run: nix build
+      - name: Get the Site Artifact
+        run: mkdir -p scaligera && cp -r result/* scaligera/
+      - name: Upload the Site Artifact for GH Pages
+        uses: actions/upload-pages-artifact@v5
+        with:
+          name: scaligera
+          path: scaligera/
+          retention-days: 30
+  Deploy:
+    # Pubblica solo dal branch main (le pull request fanno solo il build)
+    if: github.ref == 'refs/heads/main'
+    strategy:
+      matrix:
+        os: [ ubuntu-latest ]
+    runs-on: ${{ matrix.os }}
+    needs: Build
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy Site to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
+        with:
+          artifact_name: scaligera

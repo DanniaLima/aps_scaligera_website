@@ -27,7 +27,7 @@
 
         <div class="cosa-cta">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1A3A7A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline><polyline points="16 7 22 7 22 13"></polyline></svg>
-            <span>{{ cosa.invito }} <a href="{{ cosa.invito_link.url }}">{{ cosa.invito_link.testo }}</a></span>
+            <span>{{ cosa.invito }} <a href="{{ get_url(path=cosa.invito_link.url) }}">{{ cosa.invito_link.testo }}</a></span>
         </div>
     </div>
 </section>

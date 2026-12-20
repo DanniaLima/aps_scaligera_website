@@ -72,13 +72,13 @@
                 <h2>{{ config.extra.etichette.footer_esplora }}</h2>
                 <ul class="footer-elenco-link">
                     {% for link in config.extra.footer_links %}
-                    <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+                    <li><a href="{{ get_url(path=link.url) }}">{{ link.title }}</a></li>
                     {% endfor %}
                 </ul>
                 <h2 class="footer-sottotitolo">{{ config.extra.etichette.footer_partecipa }}</h2>
                 <ul class="footer-elenco-link">
                     {% for link in config.extra.footer_partecipa %}
-                    <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+                    <li><a href="{{ get_url(path=link.url) }}">{{ link.title }}</a></li>
                     {% endfor %}
                 </ul>
             </div>
@@ -93,7 +93,7 @@
             <nav class="footer-link" aria-label="Note legali">
                 <a href="{{ get_url(path='privacy-policy/') }}">Privacy Policy</a>
                 <button type="button" class="link-preferenze" data-preferenze-cookie>{{ config.extra.cookie.link_preferenze }}</button>
-                <a href="{{ config.extra.footer_link_stem.url }}">{{ config.extra.footer_link_stem.title }}</a>
+                <a href="{{ get_url(path=config.extra.footer_link_stem.url) }}">{{ config.extra.footer_link_stem.title }}</a>
             </nav>
         </div>
 

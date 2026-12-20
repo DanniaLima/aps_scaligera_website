@@ -7,8 +7,8 @@
             <h1>{{ hero.titolo }}<br /><span>{{ hero.titolo_evidenza }}</span>.</h1>
             <p>{{ hero.testo | markdown(inline=true) | safe }}</p>
             <div class="hero-btns">
-                <a href="{{ hero.bottone_primario.url }}" class="btn-primary">{{ hero.bottone_primario.testo }}</a>
-                <a href="{{ hero.bottone_secondario.url }}" class="btn-secondary">{{ hero.bottone_secondario.testo }}</a>
+                <a href="{{ get_url(path=hero.bottone_primario.url) }}" class="btn-primary">{{ hero.bottone_primario.testo }}</a>
+                <a href="{{ get_url(path=hero.bottone_secondario.url) }}" class="btn-secondary">{{ hero.bottone_secondario.testo }}</a>
             </div>
             <div class="hero-pills">
                 {% for gruppo in section.extra.gruppi %}

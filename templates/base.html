@@ -16,17 +16,19 @@
         {% if page is defined %}{% set meta_titolo = page.title ~ " | " ~ config.title %}{% set meta_desc = page.description %}{% set meta_url = page.permalink %}
         {% elif section is defined %}{% set meta_desc = section.description %}{% set meta_url = section.permalink %}{% endif %}
         {% set anteprima = resize_image(path="static/" ~ config.extra.immagine_anteprima, width=1200, height=630, op="fill", format="jpg", quality=82) %}
-        {% if page is defined or section is defined %}<link rel="canonical" href="{{ meta_url }}" />{% endif %}
+        {% if page is defined or section is defined %}<link rel="canonical" href="{{ meta_url | safe }}" />{% endif %}
         <meta name="theme-color" content="#1A3A7A" />
         <meta property="og:type" content="website" />
         <meta property="og:locale" content="it_IT" />
         <meta property="og:site_name" content="{{ config.title }}" />
         <meta property="og:title" content="{{ meta_titolo }}" />
         <meta property="og:description" content="{{ meta_desc }}" />
-        <meta property="og:url" content="{{ meta_url }}" />
-        <meta property="og:image" content="{{ anteprima.url }}" />
+        <meta property="og:url" content="{{ meta_url | safe }}" />
+        <meta property="og:image" content="{{ anteprima.url | safe }}" />
+        <meta property="og:image:type" content="image/jpeg" />
         <meta property="og:image:width" content="{{ anteprima.width }}" />
         <meta property="og:image:height" content="{{ anteprima.height }}" />
+        <meta property="og:image:alt" content="{{ config.title }}" />
         <meta name="twitter:card" content="summary_large_image" />
 
         <script>

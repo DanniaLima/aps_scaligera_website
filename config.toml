@@ -4,7 +4,7 @@ base_url = "https://dannialima.github.io/aps_scaligera_website"
 title = "APS Scaligera FabLab"
 description = "Associazione no profit di Verona: divulgazione STEM, workshop, maker space e community."
 default_language = "it"
-minify_html = true
+minify_html = false
 ignored_static = [".gitignore", "*.src.css", "*.mjs"]
 
 [extra]

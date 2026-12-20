@@ -1,0 +1,10 @@
+/.direnv/
+/public
+/result
+/static/processed_images
+
+# File creati dal sistema o dall'editor
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/

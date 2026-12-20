@@ -1,0 +1,48 @@
+{% set hero = section.extra.hero %}
+<!-- Sezione iniziale (hero) -->
+<section class="hero-section" id="top">
+    <div class="hero-container">
+        <div class="hero-text">
+            <div class="badge"><span>✦</span> {{ hero.badge }}</div>
+            <h1>{{ hero.titolo }}<br /><span>{{ hero.titolo_evidenza }}</span>.</h1>
+            <p>{{ hero.testo | markdown(inline=true) | safe }}</p>
+            <div class="hero-btns">
+                <a href="{{ hero.bottone_primario.url }}" class="btn-primary">{{ hero.bottone_primario.testo }}</a>
+                <a href="{{ hero.bottone_secondario.url }}" class="btn-secondary">{{ hero.bottone_secondario.testo }}</a>
+            </div>
+            <div class="hero-pills">
+                {% for gruppo in section.extra.gruppi %}
+                <div><span class="dot" style="background: {{ gruppo.colore_punto }};"></span> {{ gruppo.nome_breve }}</div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="hero-image-wrapper">
+            {% set foto_hero = resize_image(path="static/" ~ hero.immagine, width=1200, height=1200, op="fit", format="webp", quality=80) %}{% set foto_hero_m = resize_image(path="static/" ~ hero.immagine, width=800, height=800, op="fit", format="webp", quality=78) %}{% set foto_hero_s = resize_image(path="static/" ~ hero.immagine, width=480, height=480, op="fit", format="webp", quality=78) %}<picture><source media="(max-width: 600px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" /><img src="{{ foto_hero_m.url }}" srcset="{{ foto_hero_s.url }} {{ foto_hero_s.width }}w, {{ foto_hero_m.url }} {{ foto_hero_m.width }}w, {{ foto_hero.url }} {{ foto_hero.width }}w" sizes="(max-width: 900px) 90vw, 560px" width="{{ foto_hero.width }}" height="{{ foto_hero.height }}" alt="{{ hero.immagine_alt }}" class="main-img" fetchpriority="high" decoding="async" /></picture>
+
+            <div class="float-card-made">
+                {% set logo = resize_image(path='static/assets/images/logos/aps-scaligera-fablab-logo.png', width=400, height=150, op="fit", format="webp", quality=90) %}<img src="{{ logo.url }}" width="{{ logo.width }}" height="{{ logo.height }}" alt="" />
+                <div>
+                    <div class="text-small">{{ config.extra.etichette.hero_made_in }}</div>
+                    <div class="text-big">{{ hero.made_in }}</div>
+                </div>
+            </div>
+
+            <div class="float-card-groups">
+                <div class="num">{{ section.extra.gruppi | length }}</div>
+                <div class="text">{{ config.extra.etichette.hero_gruppi }}</div>
+            </div>
+
+            <div class="float-card-workshop">
+                <div class="num">{{ section.extra.workshops | length }}+</div>
+                <div class="text">{{ config.extra.etichette.hero_workshop }}</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="wave-divider">
+        <svg viewBox="0 0 1440 48" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 48 L0 24 C360 0 720 48 1080 20 C1260 6 1380 36 1440 24 L1440 48 Z" fill="#ffffff"></path>
+        </svg>
+    </div>
+</section>

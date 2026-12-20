@@ -1,0 +1,89 @@
+{% set s = section.extra.sostieni %}
+<!-- Iscrizione e donazione -->
+<section class="sostieni-section" id="iscrizione" {% set sfondo = resize_image(path="static/" ~ s.immagine_sfondo, width=1600, height=1600, op="fit", format="webp", quality=72) %}{% set sfondo_piccolo = resize_image(path="static/" ~ s.immagine_sfondo, width=800, height=800, op="fit", format="webp", quality=70) %}style="--sfondo-sostieni: url('{{ sfondo.url }}'); --sfondo-sostieni-piccolo: url('{{ sfondo_piccolo.url }}');">
+    <div class="sostieni-container">
+
+        <div class="sostieni-header">
+            <div class="sostieni-label">{{ s.etichetta }}</div>
+            <h2 class="sostieni-title">{{ s.titolo | markdown(inline=true) | safe }}</h2>
+            <p class="sostieni-desc">{{ s.testo }}</p>
+
+            <div class="runts-badge">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                {{ s.runts }}
+            </div>
+        </div>
+
+        <div class="sostieni-grid">
+            <div class="card-quota">
+                <div class="label">{{ s.quota.etichetta }}</div>
+                <div class="price">{{ s.quota.prezzo }}</div>
+                <div class="year">{{ s.quota.periodo }}</div>
+                <p>{{ s.quota.testo | markdown(inline=true) | safe }}</p>
+                <a href="mailto:{{ s.email }}?subject={{ s.quota.oggetto_email | urlencode }}" class="btn-email">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                    {{ s.quota.bottone }}
+                </a>
+                <div class="email-note">{{ config.extra.etichette.scrivi_a }} <a href="mailto:{{ s.email }}">{{ s.email }}</a></div>
+            </div>
+
+            <div class="card-donazione">
+                <div class="icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                </div>
+                <h3>{{ s.donazione.titolo }}</h3>
+                <p>{{ s.donazione.testo | markdown(inline=true) | safe }}</p>
+                <a href="mailto:{{ s.email }}?subject={{ s.donazione.oggetto_email | urlencode }}" class="btn-donazione">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                    {{ s.donazione.bottone }}
+                </a>
+                <div class="donazione-note">{{ config.extra.etichette.scrivi_a }} <a href="mailto:{{ s.email }}">{{ s.email }}</a></div>
+            </div>
+        </div>
+
+        <div class="card-5x1000">
+            <div class="text">
+                <h3>{{ s.cinque_per_mille.titolo }} <span>{{ s.cinque_per_mille.codice_fiscale }}</span></h3>
+                <p>{{ s.cinque_per_mille.testo }}</p>
+                <div class="azioni-5x1000">
+                    <a href="{{ get_url(path=s.cinque_per_mille.file) }}" target="_blank" rel="noopener" class="azione-vedi">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                        {{ s.cinque_per_mille.anteprima }}
+                    </a>
+                    <a href="{{ get_url(path=s.cinque_per_mille.file) }}" download class="azione-scarica">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                        {{ s.cinque_per_mille.bottone }}
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="docs-grid">
+            {% for doc in s.documenti %}
+            <div class="card-doc">
+                <h3>{{ doc.titolo }}</h3>
+                <p>{{ doc.testo }}</p>
+                <div class="card-doc-actions">
+                    <a href="{{ get_url(path=doc.file) }}" target="_blank" rel="noopener" class="doc-btn doc-btn-view">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                        {{ config.extra.etichette.documento_visualizza }}
+                    </a>
+                    <a href="{{ get_url(path=doc.file) }}" download class="doc-btn doc-btn-download">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                        {{ config.extra.etichette.documento_scarica }}
+                    </a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <p class="nota-bene">{{ s.nota_bene | markdown(inline=true) | safe }}</p>
+
+    </div>
+    <!-- Curva di chiusura, la stessa del primo schermo -->
+    <div class="wave-divider wave-sostieni">
+        <svg viewBox="0 0 1440 48" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 48 L0 24 C360 0 720 48 1080 20 C1260 6 1380 36 1440 24 L1440 48 Z" fill="#f1f5f9"></path>
+        </svg>
+    </div>
+</section>

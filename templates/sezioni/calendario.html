@@ -1,0 +1,25 @@
+{% set cal = section.extra.calendario %}
+<!-- Calendario -->
+<section class="calendario-section" id="calendario">
+    <div class="calendario-header">
+        <div class="calendario-label">{{ cal.etichetta }}</div>
+        <h2 class="calendario-title">{{ cal.titolo | markdown(inline=true) | safe }}</h2>
+        <p class="calendario-desc">{{ cal.testo }}</p>
+    </div>
+
+    <div class="calendario-bottone">
+        <a href="{{ cal.bottone.url }}" target="_blank" rel="noopener" class="btn-pill">{{ cal.bottone.testo }}</a>
+    </div>
+
+    {% set ck = config.extra.cookie %}
+    <div class="calendar-iframe-wrapper">
+        <!-- L'indirizzo del calendario viene caricato da main.js solo dopo il consenso -->
+        <iframe data-src="{{ cal.google_calendar }}" title="{{ cal.etichetta }}" hidden></iframe>
+        <div class="calendar-bloccato" data-calendario-bloccato>
+            <p>{{ ck.calendario_bloccato }}</p>
+            <button type="button" class="btn-pill" data-accetta-cookie>{{ ck.calendario_bottone }}</button>
+        </div>
+    </div>
+
+    <p class="calendar-footer-text">{{ cal.nota | markdown(inline=true) | safe }}</p>
+</section>

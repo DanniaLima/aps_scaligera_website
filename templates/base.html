@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="{{ config.default_language }}">
+    <head>
+        {% block head %}
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+        <title>{% block title %}{{ config.title }}{% endblock title %}</title>
+        <meta name="description" content="{% block description %}{{ config.description }}{% endblock description %}" />
+
+        <link rel="icon" type="image/png" sizes="32x32" href="{{ get_url(path='assets/images/icone/favicon-32.png') }}" />
+        <link rel="icon" type="image/png" sizes="192x192" href="{{ get_url(path='assets/images/icone/icona-192.png') }}" />
+        <link rel="apple-touch-icon" href="{{ get_url(path='assets/images/icone/apple-touch-icon.png') }}" />
+
+        {# Dati per l'anteprima quando il link viene condiviso (WhatsApp, Facebook, Telegram...) #}
+        {% set meta_titolo = config.title %}{% set meta_desc = config.description %}{% set meta_url = config.base_url ~ "/" %}
+        {% if page is defined %}{% set meta_titolo = page.title ~ " | " ~ config.title %}{% set meta_desc = page.description %}{% set meta_url = page.permalink %}
+        {% elif section is defined %}{% set meta_desc = section.description %}{% set meta_url = section.permalink %}{% endif %}
+        {% set anteprima = resize_image(path="static/" ~ config.extra.immagine_anteprima, width=1200, height=630, op="fill", format="jpg", quality=82) %}
+        {% if page is defined or section is defined %}<link rel="canonical" href="{{ meta_url }}" />{% endif %}
+        <meta name="theme-color" content="#1A3A7A" />
+        <meta property="og:type" content="website" />
+        <meta property="og:locale" content="it_IT" />
+        <meta property="og:site_name" content="{{ config.title }}" />
+        <meta property="og:title" content="{{ meta_titolo }}" />
+        <meta property="og:description" content="{{ meta_desc }}" />
+        <meta property="og:url" content="{{ meta_url }}" />
+        <meta property="og:image" content="{{ anteprima.url }}" />
+        <meta property="og:image:width" content="{{ anteprima.width }}" />
+        <meta property="og:image:height" content="{{ anteprima.height }}" />
+        <meta name="twitter:card" content="summary_large_image" />
+
+        <script>
+            /* Animazioni all'arrivo delle sezioni: solo se il browser le supporta e chi visita non ha chiesto meno movimento */
+            (function () {
+                var h = document.documentElement;
+                if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+                h.classList.add("anima");
+                setTimeout(function () { if (!window.animazioniPronte) h.classList.remove("anima"); }, 3000);
+            })();
+        </script>
+        <link rel="preload" href="{{ get_url(path='assets/fonts/fraunces-latin-full-normal.woff2') }}" as="font" type="font/woff2" crossorigin />
+        <link rel="preload" href="{{ get_url(path='assets/fonts/inter-latin-wght-normal.woff2') }}" as="font" type="font/woff2" crossorigin />
+        <link rel="stylesheet" href="{{ get_url(path='assets/styles/fonts.css', cachebust=true) }}" />
+
+        <link href="{{ get_url(path='assets/styles/site.css', cachebust=true) }}" rel="stylesheet" />
+        {% endblock head %}
+    </head>
+    <body>
+        <a class="salta-contenuto" href="#contenuto">{{ config.extra.etichette.salta_al_contenuto }}</a>
+        {% set home = get_section(path="_index.md") %}
+        {% block navbar %}{% include "common/navbar.html" %}{% endblock navbar %}
+        <main id="contenuto" tabindex="-1">
+            {% block site_content %}{% endblock site_content %}
+        </main>
+        {% block footer %}{% include "common/footer.html" %}{% endblock footer %}
+
+        {% include "common/cookie_banner.html" %}
+
+        <script src="{{ get_url(path='assets/js/main.js', cachebust=true) }}"></script>
+    </body>
+</html>

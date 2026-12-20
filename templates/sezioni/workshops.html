@@ -1,0 +1,70 @@
+{% set archivio = section.extra.archivio %}
+{% set lista = section.extra.workshops %}
+{% set mesi = ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"] %}
+<!-- Archivio workshop -->
+<section class="workshops-section" id="workshops">
+    <div class="workshops-container">
+        <div class="workshops-label">
+            {{ archivio.etichetta }}
+        </div>
+        <div class="workshops-header">
+            <div>
+                <h2 class="workshops-title">{{ archivio.titolo | markdown(inline=true) | safe }}</h2>
+                <p class="workshops-desc">{% set quanti_eventi = lista | length %}{% set quanti_testo = quanti_eventi ~ "" %}{{ archivio.testo | replace(from="{numero}", to=quanti_testo) | markdown(inline=true) | safe }}</p>
+            </div>
+            <a href="{{ archivio.bottone.url }}" target="_blank" rel="noopener" class="btn-workshops-cta">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                {{ archivio.bottone.testo }}
+            </a>
+        </div>
+
+        <div class="filtro-telefono">
+            <label for="filtroCategoria">{{ config.extra.etichette.filtro_categoria }}</label>
+            <select id="filtroCategoria" data-filtro-select>
+                <option value="tutti">{{ config.extra.etichette.filtro_tutti }}</option>
+                {% for categoria in section.extra.categorie %}
+                <option value="{{ categoria.nome | slugify }}">{{ categoria.nome }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="filters" role="group" aria-label="{{ config.extra.etichette.lettore_filtri }}">
+            <button type="button" class="filter-btn filter-tutti is-active" data-filtro="tutti" aria-pressed="true">{{ config.extra.etichette.filtro_tutti }}</button>
+            {% for categoria in section.extra.categorie %}
+            <button type="button" class="filter-btn colore-{{ categoria.colore }}" data-filtro="{{ categoria.nome | slugify }}" aria-pressed="false">{{ categoria.nome }}</button>
+            {% endfor %}
+        </div>
+
+        {# Il primo anno (il più recente) resta aperto; gli altri stanno in "anni precedenti" #}
+        {% set primo_anno = lista[0].data | truncate(length=4, end="") %}
+        {% set_global nel_primo = 0 %}
+        {% for altro in lista %}{% set anno_altro = altro.data | truncate(length=4, end="") %}{% if anno_altro == primo_anno %}{% set_global nel_primo = nel_primo + 1 %}{% endif %}{% endfor %}
+        {% set_global numero_anno = 0 %}
+        {% for w in lista %}
+        {% set anno = w.data | truncate(length=4, end="") %}
+        {% if loop.first %}{% set anno_prima = "" %}{% else %}{% set indice_prima = loop.index0 - 1 %}{% set anno_prima = lista[indice_prima].data | truncate(length=4, end="") %}{% endif %}
+        {% if anno_prima != anno %}
+        {% set_global quanti = 0 %}
+        {% for altro in lista %}{% set anno_altro = altro.data | truncate(length=4, end="") %}{% if anno_altro == anno %}{% set_global quanti = quanti + 1 %}{% endif %}{% endfor %}
+        {% if not loop.first %}</div>{% endif %}
+        {% set_global numero_anno = numero_anno + 1 %}
+        {% if numero_anno == 2 %}
+        <details class="anni-precedenti">
+            <summary>{{ config.extra.etichette.anni_precedenti }} ({{ quanti_eventi - nel_primo }} {{ config.extra.etichette.eventi }})</summary>
+        {% endif %}
+        <div class="year-group">
+            <div class="year-header"><h3 class="year-title">{{ anno }}</h3><span class="year-count" data-evento="{{ config.extra.etichette.evento }}" data-eventi="{{ config.extra.etichette.eventi }}">{{ quanti }} {% if quanti == 1 %}{{ config.extra.etichette.evento }}{% else %}{{ config.extra.etichette.eventi }}{% endif %}</span></div>
+        {% endif %}
+        {% set_global colore = "blu" %}
+        {% for categoria in section.extra.categorie %}{% if categoria.nome == w.categoria %}{% set_global colore = categoria.colore %}{% endif %}{% endfor %}
+            <div class="workshop-item" data-categoria="{{ w.categoria | slugify }}">
+                <div class="workshop-info">
+                    <div class="workshop-date-wrapper"><span class="workshop-dot colore-{{ colore }}"></span><svg class="workshop-icon-cal" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg><time class="workshop-date" datetime="{{ w.data }}">{{ w.data | date(format="%d") }} {% set indice_mese = w.data | date(format="%m") | int - 1 %}{{ mesi[indice_mese] }} {{ anno }}</time></div>
+                    <span class="workshop-title">{{ w.titolo }}{% if w.nota %}<span class="workshop-extra">· {{ w.nota }}</span>{% endif %}</span>
+                </div>
+                <span class="chip colore-{{ colore }}">{{ w.categoria }}</span>
+            </div>
+        {% if loop.last %}</div>{% if numero_anno > 1 %}</details>{% endif %}{% endif %}
+        {% endfor %}
+    </div>
+</section>

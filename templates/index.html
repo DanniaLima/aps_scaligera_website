@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block description %}{{ section.description }}{% endblock description %}
+
+{% block site_content %}
+{% include "sezioni/hero.html" %}
+{% include "sezioni/cosa_facciamo.html" %}
+{% include "sezioni/gruppi.html" %}
+{% include "sezioni/calendario.html" %}
+{% include "sezioni/workshops.html" %}
+{% include "sezioni/dove_siamo.html" %}
+{% include "sezioni/sostieni.html" %}
+{% include "sezioni/invito_galleria.html" %}
+{% endblock site_content %}

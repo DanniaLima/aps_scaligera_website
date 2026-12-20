@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page.title }} | {{ config.title }}{% endblock title %}
+{% block description %}{{ page.description }}{% endblock description %}
+
+{% block navbar %}{% endblock navbar %}
+{% block footer %}{% endblock footer %}
+
+{% block site_content %}
+<div class="privacy-wrapper">
+    <div class="privacy-container">
+        <a href="{{ get_url(path='/') }}" class="back-link">
+            <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+            {{ config.extra.etichette.torna_home }}
+        </a>
+        <div class="privacy-label">
+            <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+            {{ page.extra.etichetta }}
+        </div>
+        <h1 class="privacy-title">{{ page.extra.titolo | markdown(inline=true) | safe }}</h1>
+        <p class="privacy-subtitle">{{ page.description }}</p>
+
+        <div class="privacy-content">
+            {{ page.content | safe }}
+
+            <div class="privacy-contact-box">
+                <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                <div>
+                    <h3>{{ page.extra.contatto_titolo }}</h3>
+                    <p>{{ page.extra.contatto_testo | markdown(inline=true) | safe }}</p>
+                </div>
+            </div>
+        </div>
+
+        <p class="privacy-preferenze"><button type="button" class="btn-pill" data-preferenze-cookie>{{ config.extra.cookie.link_preferenze }}</button></p>
+
+        <p class="privacy-update">{{ config.extra.etichette.ultimo_aggiornamento }} {{ page.extra.ultimo_aggiornamento }}.</p>
+    </div>
+</div>
+{% endblock site_content %}

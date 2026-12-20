@@ -1,0 +1,6 @@
+{% set invito = section.extra.invito_galleria %}
+<!-- Invito alla galleria -->
+<section class="invito-galleria">
+    <h2>{{ invito.titolo }}</h2>
+    <a href="{{ get_url(path=invito.bottone.url) }}" class="btn-pill">{{ invito.bottone.testo }}</a>
+</section>

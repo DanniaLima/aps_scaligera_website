@@ -1,0 +1,12 @@
+{% set ck = config.extra.cookie %}
+<!-- Avviso cookie: nascosto di base, main.js lo mostra se il visitatore non ha ancora scelto -->
+<div class="cookie-banner" id="cookieBanner" role="dialog" aria-labelledby="cookieTitolo" aria-describedby="cookieTesto" hidden>
+    <div class="cookie-banner-testo">
+        <h2 id="cookieTitolo">{{ ck.titolo }}</h2>
+        <p id="cookieTesto">{{ ck.testo }} <a href="{{ get_url(path='privacy-policy/') }}">Privacy Policy</a></p>
+    </div>
+    <div class="cookie-banner-bottoni">
+        <button type="button" class="cookie-btn" data-rifiuta-cookie>{{ ck.rifiuta }}</button>
+        <button type="button" class="cookie-btn" data-accetta-cookie>{{ ck.accetta }}</button>
+    </div>
+</div>

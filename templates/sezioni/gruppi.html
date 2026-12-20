@@ -1,0 +1,37 @@
+{% set intro = section.extra.sezione_gruppi %}
+<!-- Gruppi di lavoro -->
+<section class="gruppi-section" id="gruppi">
+    <div class="gruppi-container">
+        <div class="gruppi-header">
+            <div>
+                <div class="gruppi-label">{{ intro.etichetta }}</div>
+                <h2 class="gruppi-title">{{ intro.titolo | markdown(inline=true) | safe }}</h2>
+            </div>
+            <p class="gruppi-desc">{{ intro.testo }}</p>
+        </div>
+
+        <div class="gruppi-grid">
+            {% for gruppo in section.extra.gruppi %}
+            <div class="gruppo-card">
+                <div class="gruppo-logo-area" style="background: {{ gruppo.colore_logo }};">
+                    <div class="tag" style="background: {{ gruppo.etichetta_sfondo }}; color: {{ gruppo.etichetta_testo }};"><span class="status-dot" style="background: {{ gruppo.etichetta_punto }};"></span> {{ gruppo.nome }}</div>
+                    {% set logo_gruppo = resize_image(path="static/" ~ gruppo.logo, width=360, height=180, op="fit", format="webp", quality=85) %}<img src="{{ logo_gruppo.url }}" width="{{ logo_gruppo.width }}" height="{{ logo_gruppo.height }}" alt="{{ gruppo.nome }}" loading="lazy" />
+                </div>
+                <div class="gruppo-content">
+                    <h3>{{ gruppo.frase }}</h3>
+                    <p>{{ gruppo.testo }}</p>
+                    <div class="gruppo-links">
+                        {% if gruppo.sito %}<a href="{{ gruppo.sito }}" target="_blank" rel="noopener" class="btn-site"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"></path></svg>{{ config.extra.etichette.gruppo_sito }}</a>{% endif %}
+                        {% if gruppo.instagram %}<a href="{{ gruppo.instagram }}" target="_blank" rel="noopener" class="btn-insta"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5" stroke-width="2"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" stroke-width="2"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke-width="2" stroke-linecap="round"></line></svg>{{ config.extra.etichette.gruppo_instagram }}</a>{% endif %}
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="gruppi-cta">
+            <p>{{ intro.invito }}</p>
+            <a href="{{ intro.bottone.url }}" class="btn-gruppi-cta">{{ intro.bottone.testo }}</a>
+        </div>
+    </div>
+</section>

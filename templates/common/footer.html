@@ -1,0 +1,101 @@
+<!-- Piè di pagina -->
+<footer class="site-footer">
+    <div class="footer-contenitore">
+
+        <div class="footer-griglia">
+
+            <!-- Associazione -->
+            <div class="footer-identita">
+                <a class="footer-marchio" href="{{ get_url(path='/') }}">
+                    <span class="footer-logo">
+                        {% set logo = resize_image(path='static/assets/images/logos/aps-scaligera-fablab-logo.png', width=200, height=80, op="fit", format="webp", quality=90) %}<img src="{{ logo.url }}" width="{{ logo.width }}" height="{{ logo.height }}" alt="" loading="lazy" />
+                    </span>
+                    <span>
+                        <span class="footer-nome">{{ config.title }}</span>
+                        <span class="footer-luogo">{{ config.extra.footer_luogo }}</span>
+                        <span class="footer-motto">{{ config.extra.footer_descrizione }}</span>
+                    </span>
+                </a>
+                <p class="footer-testo">{{ config.extra.footer_testo }}</p>
+                <div class="footer-badge">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                    {{ config.extra.footer_badge }}
+                </div>
+            </div>
+
+            <!-- Titolo unico per contatti e social (solo telefono) -->
+            <h2 class="footer-titolo-telefono">{{ config.extra.etichette.footer_contatti_social }}</h2>
+
+            <!-- Contatti -->
+            <div class="footer-col footer-col-contatti">
+                <h2>{{ config.extra.etichette.footer_contatti }}</h2>
+                <ul>
+                    {% for contatto in config.extra.contatti %}
+                    <li{% if not contatto.principale %} class="footer-extra"{% endif %}>
+                        {% if contatto.url %}<a href="{{ contatto.url }}"{% if contatto.icona == "web" or contatto.icona == "link" %} target="_blank" rel="noopener"{% endif %}>{% else %}<span>{% endif %}
+                            {% if contatto.icona == "email" %}
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                            {% elif contatto.icona == "web" %}
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"></path></svg>
+                            {% elif contatto.icona == "link" %}
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"></path></svg>
+                            {% elif contatto.icona == "luogo" %}
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                            {% endif %}
+                            <span class="footer-voce{% if contatto.breve %} footer-voce-lunga{% endif %}">{{ contatto.testo }}</span>{% if contatto.breve %}<span class="footer-voce-breve">{{ contatto.breve }}</span>{% endif %}
+                        {% if contatto.url %}</a>{% else %}</span>{% endif %}
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+
+            <!-- Social -->
+            <div class="footer-col footer-col-social">
+                <h2>{{ config.extra.etichette.footer_social }}</h2>
+                <ul>
+                    {% for profilo in config.extra.social %}
+                    <li{% if not profilo.principale %} class="footer-extra"{% endif %}>
+                        <a href="{{ profilo.url }}" target="_blank" rel="noopener">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5" stroke-width="2"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" stroke-width="2"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke-width="2"></line></svg>
+                            <span class="footer-voce">{{ profilo.testo }}</span>
+                        </a>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+
+            <!-- Altri contatti (solo telefono) -->
+            <p class="footer-altri"><a href="{{ config.extra.footer_altri.url }}" target="_blank" rel="noopener">{{ config.extra.footer_altri.title }} <span aria-hidden="true">→</span></a></p>
+
+            <!-- Esplora e Partecipa -->
+            <div class="footer-col footer-col-esplora">
+                <h2>{{ config.extra.etichette.footer_esplora }}</h2>
+                <ul class="footer-elenco-link">
+                    {% for link in config.extra.footer_links %}
+                    <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+                    {% endfor %}
+                </ul>
+                <h2 class="footer-sottotitolo">{{ config.extra.etichette.footer_partecipa }}</h2>
+                <ul class="footer-elenco-link">
+                    {% for link in config.extra.footer_partecipa %}
+                    <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+
+        <!-- Riga finale -->
+        <div class="footer-fondo">
+            <div class="footer-legale">
+                <div>© {{ now() | date(format="%Y") }} {{ config.title }} · C.F. <span class="codice-fiscale">{{ config.extra.codice_fiscale }}</span> · {{ config.extra.etichette.footer_associazione }}</div>
+                <div class="footer-crediti"><span>Sito realizzato da Dannia Lima</span> · <span>Curato dai volontari dell'associazione</span></div>
+            </div>
+            <nav class="footer-link" aria-label="Note legali">
+                <a href="{{ get_url(path='privacy-policy/') }}">Privacy Policy</a>
+                <button type="button" class="link-preferenze" data-preferenze-cookie>{{ config.extra.cookie.link_preferenze }}</button>
+                <a href="{{ config.extra.footer_link_stem.url }}">{{ config.extra.footer_link_stem.title }}</a>
+            </nav>
+        </div>
+
+    </div>
+</footer>

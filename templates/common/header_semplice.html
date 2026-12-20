@@ -1,0 +1,7 @@
+<!-- Intestazione semplice (pagine interne) -->
+<header class="gal-header">
+    <a href="{{ get_url(path='/') }}">
+        {% set logo = resize_image(path='static/assets/images/logos/aps-scaligera-fablab-logo.png', width=400, height=150, op="fit", format="webp", quality=90) %}<img src="{{ logo.url }}" width="{{ logo.width }}" height="{{ logo.height }}" alt="{{ config.title }}" />
+    </a>
+    <a href="{{ get_url(path='/') }}" class="btn-home">← {{ config.extra.etichette.torna_home }}</a>
+</header>

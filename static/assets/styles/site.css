@@ -1628,3 +1628,35 @@ body.menu-aperto::after {
   .gruppo-content { padding: 44px 14px 12px; }
   .gruppo-content p { display: block; -webkit-line-clamp: unset; overflow: visible; line-height: 1.5; }
 }
+
+/* =========================================================
+   TELEFONO (8): la foto torna, sotto i gruppi, come una scheda
+   (non più dietro al testo), con i riquadri "gruppi" e "workshop"
+   ========================================================= */
+@media (max-width: 600px) {
+  .hero-image-wrapper {
+    display: block; position: relative; inset: auto; z-index: auto;
+    margin: 30px 6px 0; padding: 0;
+  }
+  .hero-image-wrapper::after { content: none; }
+  .hero-image-wrapper img.main-img {
+    width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover;
+    border-radius: 20px; opacity: 1;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+  }
+  .float-card-made { display: none; }
+  .float-card-groups {
+    display: block; top: -14px; right: -4px; bottom: auto; left: auto;
+    padding: 7px 12px; border-radius: 12px;
+  }
+  .float-card-groups .num { font-size: 19px; }
+  .float-card-groups .text { font-size: 10px; margin-top: 2px; }
+  .float-card-workshop {
+    display: block; top: auto; right: auto; bottom: -14px; left: -4px; transform: none;
+    padding: 7px 12px; border-radius: 12px;
+    background: #122854; border-color: rgba(255, 255, 255, 0.3);
+  }
+  .float-card-workshop .num { font-size: 18px; }
+  .float-card-workshop .text { font-size: 10px; margin-top: 2px; }
+  .hero-section { padding-bottom: calc(clamp(32px, 9vw, 60px) + 48px); }
+}

@@ -2,7 +2,7 @@
 
 Sito ufficiale di **APS Scaligera FabLab**, associazione no profit di Verona che dal 2020 si occupa di divulgazione STEM: workshop, gruppi di lavoro, maker space e community.
 
-**Sito online:** https://dannialima.github.io/aps_scaligera_website/ (indirizzo provvisorio, in attesa del dominio www.scaligerafablab.it)
+**Sito online:** https://scaligerafablab.github.io/aps_scaligera_website/ (indirizzo provvisorio, in attesa del dominio www.scaligerafablab.it)
 
 È un sito statico generato con [Zola](https://www.getzola.org/), un generatore di siti statici scritto in Rust, e pubblicato automaticamente su GitHub Pages, sullo stesso modello del sito di [CoderDojo Verona](https://github.com/NexxonTech/coderdojovr_website). Tutti i testi stanno in file di testo: per aggiornare il sito non serve saper programmare.
 
@@ -95,7 +95,7 @@ Serve solo [Zola](https://www.getzola.org/documentation/getting-started/installa
 
 ```powershell
 winget install getzola.zola
-git clone https://github.com/DanniaLima/aps_scaligera_website.git
+git clone https://github.com/scaligerafablab/aps_scaligera_website.git
 cd aps_scaligera_website
 zola serve
 ```
@@ -103,7 +103,7 @@ zola serve
 **Linux o macOS con [Nix](https://nixos.org/download/)** (stessa versione di Zola usata da GitHub)
 
 ```sh
-git clone https://github.com/DanniaLima/aps_scaligera_website.git
+git clone https://github.com/scaligerafablab/aps_scaligera_website.git
 cd aps_scaligera_website
 nix develop
 zola serve
@@ -154,7 +154,7 @@ Per ospitare il sito su un altro indirizzo (un server proprio, un altro dominio)
 
 1. In `config.toml` impostare `base_url = "https://www.scaligerafablab.it"`.
 2. In GitHub, **Settings → Pages → Custom domain**: inserire `www.scaligerafablab.it` e attivare **Enforce HTTPS**.
-3. Nel pannello del dominio creare un record DNS di tipo `CNAME`: `www` → `dannialima.github.io`.
+3. Nel pannello del dominio creare un record DNS di tipo `CNAME`: `www` → `scaligerafablab.github.io`.
 4. Nella Privacy Policy indicare il nome del fornitore di hosting.
 
 ## Privacy e cookie

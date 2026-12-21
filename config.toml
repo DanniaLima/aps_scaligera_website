@@ -1,6 +1,6 @@
 # Indirizzo definitivo del sito. Per provarlo in locale non serve cambiarlo:
 # "zola serve" usa automaticamente http://127.0.0.1:1111
-base_url = "https://dannialima.github.io/aps_scaligera_website"
+base_url = "https://scaligerafablab.github.io/aps_scaligera_website"
 title = "APS Scaligera FabLab"
 description = "Associazione no profit di Verona: divulgazione STEM, workshop, maker space e community."
 default_language = "it"

@@ -384,7 +384,7 @@ nome = "311 Verona"
 indirizzo = "Lungadige Galtarossa, 21"
 citta = "37133 Verona (VR)"
 colore = "blu"
-mappa = "https://www.openstreetmap.org/export/embed.html?bbox=11.0085%2C45.4360%2C11.0185%2C45.4420&layer=mapnik&marker=45.4390%2C11.0135"
+mappa = "https://www.openstreetmap.org/export/embed.html?bbox=10.9944%2C45.4277%2C11.0044%2C45.4337&layer=mapnik&marker=45.4307%2C10.9994"
 indicazioni = "https://www.google.com/maps/search/?api=1&query=Lungadige+Galtarossa+21,+37133+Verona"
 
 [[extra.dove_siamo.sedi]]
@@ -392,7 +392,7 @@ nome = "37100Lab"
 indirizzo = "Via Marchi, 12"
 citta = "37135 Verona (VR)"
 colore = "giallo"
-mappa = "https://www.openstreetmap.org/export/embed.html?bbox=10.9870%2C45.4140%2C10.9970%2C45.4200&layer=mapnik&marker=45.4170%2C10.9920"
+mappa = "https://www.openstreetmap.org/export/embed.html?bbox=10.9808%2C45.4003%2C10.9908%2C45.4063&layer=mapnik&marker=45.4033%2C10.9858"
 indicazioni = "https://www.google.com/maps/search/?api=1&query=Via+Marchi+12,+37135+Verona"
 
 

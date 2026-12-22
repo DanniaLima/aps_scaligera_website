@@ -10,12 +10,12 @@ etichetta = "Informativa Privacy"
 titolo = "Privacy *Policy*"
 ultimo_aggiornamento = "20 dicembre 2026"
 contatto_titolo = "Contatto privacy"
-contatto_testo = "APS Scaligera FabLab · C.F. 93303400236 · Verona (Italia) · [info@scaligerafablab.it](mailto:info@scaligerafablab.it)"
+contatto_testo = "APS Scaligera FabLab · C.F. 93293210238 · Verona (Italia) · [info@scaligerafablab.it](mailto:info@scaligerafablab.it)"
 +++
 
 ## 1. Titolare del trattamento
 
-Il Titolare del trattamento dei dati è **APS Scaligera FabLab**, Associazione di Promozione Sociale, con sede a Verona — C.F. **93303400236**.
+Il Titolare del trattamento dei dati è **APS Scaligera FabLab**, Associazione di Promozione Sociale, con sede a Verona — C.F. **93293210238**.
 
 Per qualsiasi richiesta relativa al trattamento dei tuoi dati personali puoi scrivere a [info@scaligerafablab.it](mailto:info@scaligerafablab.it).
 

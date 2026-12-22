@@ -424,7 +424,7 @@ oggetto_email = "Richiesta informazioni per Donazione Libera"
 
 [extra.sostieni.cinque_per_mille]
 titolo = "Dona il tuo 5×1000 · CF"
-codice_fiscale = "93303400236"
+codice_fiscale = "93293210238"
 testo = "Senza alcun costo per te. Basta inserire il nostro Codice Fiscale nella tua dichiarazione dei redditi. Scarica la locandina per maggiori dettagli."
 bottone = "Scarica la locandina"
 anteprima = "Visualizza PDF"
